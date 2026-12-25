@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cutlint"
+dynamic = ["version"]
+description = "Finds editing mistakes in a finished video: stray frames, black frames, repeated words, long pauses, caption problems."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Genric Corpuz" }]
+keywords = ["video", "video-editing", "quality-control", "ffmpeg", "captions", "subtitles", "shorts", "reels"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Video",
+]
+dependencies = ["numpy>=1.24", "pillow>=10"]
+
+[project.optional-dependencies]
+speech = ["torch>=2.2", "transformers>=4.40"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+cutlint = "cutlint.cli:main"
+
+[tool.hatch.version]
+path = "src/cutlint/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cutlint"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
