@@ -3,9 +3,9 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "cutlint"
+name = "checkmycut"
 dynamic = ["version"]
-description = "Finds editing mistakes in a finished video: stray frames, black frames, repeated words, long pauses, caption problems."
+description = "Finds the pauses, false takes and cut-off words you missed in your video edit."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -26,13 +26,13 @@ speech = ["torch>=2.2", "transformers>=4.40"]
 dev = ["pytest>=8"]
 
 [project.scripts]
-cutlint = "cutlint.cli:main"
+checkmycut = "checkmycut.cli:main"
 
 [tool.hatch.version]
-path = "src/cutlint/__init__.py"
+path = "src/checkmycut/__init__.py"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/cutlint"]
+packages = ["src/checkmycut"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

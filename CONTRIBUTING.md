@@ -3,8 +3,8 @@
 Reports of missed mistakes and false alarms are as useful as code.
 
 ```
-git clone https://github.com/zupthon/cutlint
-cd cutlint
+git clone https://github.com/zupthon/checkmycut
+cd checkmycut
 pip install -e ".[dev]"
 pytest
 ```
